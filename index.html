@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InvestWise AI</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="app-header">
+    <a class="brand" href="#home" aria-label="InvestWise AI home">
+      <span class="brand-mark">IW</span>
+      <span>InvestWise AI</span>
+    </a>
+    <nav class="main-nav" aria-label="Primary navigation">
+      <a href="#dashboard">Dashboard</a>
+      <a href="#calculators">Calculators</a>
+      <a href="#goals">Goals</a>
+      <a href="#advisor">Advisor</a>
+    </nav>
+    <button class="icon-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+      <span class="sun">☀</span>
+      <span class="moon">◐</span>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy reveal">
+        <p class="eyebrow">Premium planning for modern investors</p>
+        <h1>InvestWise AI</h1>
+        <p class="hero-subtitle">Smart Investment Planning Made Simple</p>
+        <div class="hero-actions">
+          <a class="primary-btn" href="#calculators">Start Planning</a>
+          <a class="secondary-btn" href="#dashboard">View Dashboard</a>
+        </div>
+        <div class="hero-counters" aria-label="Platform statistics">
+          <div>
+            <strong data-counter="125000000">0</strong>
+            <span>Assets planned</span>
+          </div>
+          <div>
+            <strong data-counter="18">0</strong>
+            <span>Goal models</span>
+          </div>
+          <div>
+            <strong data-counter="96">0</strong>
+            <span>Health accuracy</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-preview reveal">
+        <div class="floating-stat stat-one">
+          <span>Projected CAGR</span>
+          <strong>14.8%</strong>
+        </div>
+        <div class="floating-stat stat-two">
+          <span>Risk profile</span>
+          <strong>Moderate</strong>
+        </div>
+        <div class="preview-panel">
+          <div class="panel-top">
+            <span>Portfolio Pulse</span>
+            <button type="button">Live</button>
+          </div>
+          <div class="wealth-line">
+            <span>Total Value</span>
+            <strong id="previewValue">₹0</strong>
+          </div>
+          <canvas id="previewChart" height="180"></canvas>
+          <div class="mini-grid">
+            <div><span>SIP</span><strong id="previewSip">₹0</strong></div>
+            <div><span>Gain</span><strong class="profit" id="previewGain">₹0</strong></div>
+            <div><span>Debt</span><strong class="loss">22%</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="dashboard-section" id="dashboard">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Command center</p>
+        <h2>Dashboard</h2>
+      </div>
+      <div class="metric-grid reveal">
+        <article class="metric-card">
+          <span>Total Investment</span>
+          <strong id="dashInvested">₹0</strong>
+          <small>Capital deployed</small>
+        </article>
+        <article class="metric-card">
+          <span>Future Value</span>
+          <strong id="dashFuture">₹0</strong>
+          <small>Projected portfolio</small>
+        </article>
+        <article class="metric-card">
+          <span>Wealth Gained</span>
+          <strong class="profit" id="dashGain">₹0</strong>
+          <small>Estimated growth</small>
+        </article>
+        <article class="metric-card">
+          <span>Monthly SIP</span>
+          <strong id="dashSip">₹0</strong>
+          <small>Current plan</small>
+        </article>
+      </div>
+    </section>
+
+    <section class="workspace" id="calculators">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Planning suite</p>
+        <h2>Calculators</h2>
+      </div>
+      <div class="tool-tabs reveal" role="tablist" aria-label="Financial calculators">
+        <button class="tab active" type="button" data-tab="sip">SIP</button>
+        <button class="tab" type="button" data-tab="lumpsum">Lumpsum</button>
+        <button class="tab" type="button" data-tab="emi">EMI</button>
+        <button class="tab" type="button" data-tab="retirement">Retirement</button>
+      </div>
+
+      <div class="tool-panel active reveal" id="sip">
+        <div class="form-card">
+          <h3>SIP Calculator</h3>
+          <label>Monthly Investment<input id="sipMonthly" type="number" min="500" step="500" value="25000"></label>
+          <label>Annual Return %<input id="sipReturn" type="number" min="1" step="0.1" value="12"></label>
+          <label>Years<input id="sipYears" type="number" min="1" max="50" value="15"></label>
+        </div>
+        <div class="result-card">
+          <div class="result-grid">
+            <div><span>Total Invested</span><strong id="sipInvested">₹0</strong></div>
+            <div><span>Wealth Gained</span><strong class="profit" id="sipGain">₹0</strong></div>
+            <div><span>Future Value</span><strong id="sipFuture">₹0</strong></div>
+          </div>
+          <canvas id="sipChart" height="260"></canvas>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Year</th>
+                  <th>Invested</th>
+                  <th>Value</th>
+                  <th>Gain</th>
+                </tr>
+              </thead>
+              <tbody id="sipTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="tool-panel reveal" id="lumpsum">
+        <div class="form-card">
+          <h3>Lumpsum Calculator</h3>
+          <label>Investment Amount<input id="lumpAmount" type="number" min="1000" step="1000" value="500000"></label>
+          <label>Expected Return %<input id="lumpReturn" type="number" min="1" step="0.1" value="11"></label>
+          <label>Duration<input id="lumpYears" type="number" min="1" max="50" value="10"></label>
+        </div>
+        <div class="result-card">
+          <div class="result-grid">
+            <div><span>Total Profit</span><strong class="profit" id="lumpProfit">₹0</strong></div>
+            <div><span>Final Amount</span><strong id="lumpFinal">₹0</strong></div>
+          </div>
+          <canvas id="lumpChart" height="270"></canvas>
+        </div>
+      </div>
+
+      <div class="tool-panel reveal" id="emi">
+        <div class="form-card">
+          <h3>EMI Calculator</h3>
+          <label>Loan Amount<input id="emiLoan" type="number" min="10000" step="10000" value="2500000"></label>
+          <label>Interest Rate %<input id="emiRate" type="number" min="1" step="0.1" value="8.5"></label>
+          <label>Tenure Years<input id="emiYears" type="number" min="1" max="30" value="20"></label>
+        </div>
+        <div class="result-card split">
+          <div class="result-grid stacked">
+            <div><span>Monthly EMI</span><strong id="emiMonthly">₹0</strong></div>
+            <div><span>Total Interest</span><strong class="loss" id="emiInterest">₹0</strong></div>
+            <div><span>Total Payment</span><strong id="emiTotal">₹0</strong></div>
+          </div>
+          <canvas id="emiChart" height="260"></canvas>
+        </div>
+      </div>
+
+      <div class="tool-panel reveal" id="retirement">
+        <div class="form-card">
+          <h3>Retirement Planner</h3>
+          <label>Current Age<input id="currentAge" type="number" min="18" max="70" value="30"></label>
+          <label>Retirement Age<input id="retireAge" type="number" min="35" max="80" value="60"></label>
+          <label>Monthly Expenses<input id="monthlyExpense" type="number" min="5000" step="1000" value="70000"></label>
+          <label>Inflation %<input id="inflation" type="number" min="1" step="0.1" value="6"></label>
+          <label>Expected Return %<input id="retireReturn" type="number" min="1" step="0.1" value="11"></label>
+        </div>
+        <div class="result-card">
+          <div class="result-grid">
+            <div><span>Retirement Corpus</span><strong id="corpus">₹0</strong></div>
+            <div><span>Monthly SIP Required</span><strong id="retireSip">₹0</strong></div>
+          </div>
+          <canvas id="retireChart" height="270"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <section class="planning-grid" id="goals">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Personalized planning</p>
+        <h2>Goals, Risk, and Health</h2>
+      </div>
+      <div class="three-column">
+        <article class="form-card reveal">
+          <h3>Goal Planning</h3>
+          <label>Goal Name<input id="goalName" type="text" value="Dream Home"></label>
+          <label>Goal Amount<input id="goalAmount" type="number" min="10000" value="5000000"></label>
+          <label>Years<input id="goalYears" type="number" min="1" max="40" value="8"></label>
+          <label>Return %<input id="goalReturn" type="number" min="1" step="0.1" value="12"></label>
+          <button class="primary-btn full" id="addGoal" type="button">Add Goal</button>
+          <div id="goalList" class="goal-list"></div>
+        </article>
+
+        <article class="form-card reveal">
+          <h3>Risk Assessment</h3>
+          <label>Investment Horizon
+            <select id="riskHorizon">
+              <option value="1">Under 3 years</option>
+              <option value="2">3 to 7 years</option>
+              <option value="3" selected>7+ years</option>
+            </select>
+          </label>
+          <label>Market Fall Reaction
+            <select id="riskReaction">
+              <option value="1">Exit and protect capital</option>
+              <option value="2" selected>Hold and review</option>
+              <option value="3">Invest more</option>
+            </select>
+          </label>
+          <label>Return Expectation
+            <select id="riskReturn">
+              <option value="1">Stable returns</option>
+              <option value="2" selected>Balanced growth</option>
+              <option value="3">High growth</option>
+            </select>
+          </label>
+          <div class="risk-badge" id="riskProfile">Moderate</div>
+          <canvas id="riskChart" height="240"></canvas>
+        </article>
+
+        <article class="form-card reveal">
+          <h3>Financial Health</h3>
+          <label>Savings Rate %<input id="savingsRate" type="number" min="0" max="100" value="30"></label>
+          <label>Debt Ratio %<input id="debtRatio" type="number" min="0" max="100" value="25"></label>
+          <label>Emergency Fund Months<input id="emergencyFund" type="number" min="0" max="24" value="6"></label>
+          <label>Investment Rate %<input id="investmentRate" type="number" min="0" max="100" value="25"></label>
+          <div class="score-ring" aria-label="Financial health score">
+            <svg viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="50"></circle>
+              <circle id="scoreCircle" cx="60" cy="60" r="50"></circle>
+            </svg>
+            <strong id="healthScore">0</strong>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="advisor-section" id="advisor">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Simulated assistant</p>
+        <h2>AI Financial Advisor</h2>
+      </div>
+      <div class="advisor-layout reveal">
+        <div class="form-card">
+          <h3>Profile</h3>
+          <label>Monthly Income<input id="income" type="number" min="0" step="1000" value="180000"></label>
+          <label>Monthly Expenses<input id="expenses" type="number" min="0" step="1000" value="90000"></label>
+          <label>Monthly Savings<input id="savings" type="number" min="0" step="1000" value="50000"></label>
+          <label>Financial Goal<input id="advisorGoal" type="text" value="Retire early and buy a home"></label>
+          <button class="primary-btn full" id="generateAdvice" type="button">Generate Advice</button>
+          <button class="secondary-btn full" id="exportReport" type="button">Export PDF Report</button>
+        </div>
+        <div class="chat-card" id="chatOutput" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>InvestWise AI</span>
+    <span>Planning tools for education and product showcases. Not financial advice.</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
